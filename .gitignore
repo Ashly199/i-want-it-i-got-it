@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+dist/
+www/
+.angular/
+
+# Capacitor builds
+android/
+ios/
+
+# Entorno (contiene claves privadas de Firebase)
+src/environments/environment.ts
+src/environments/environment.prod.ts
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

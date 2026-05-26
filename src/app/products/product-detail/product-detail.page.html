@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="producto">
+  <img [src]="producto.imageUrl" [alt]="producto.nombre" class="detail-img" />
+
+  <div class="detail-content">
+    <p class="detail-category">{{ producto.categoria }} · {{ producto.marca }}</p>
+    <h1 class="detail-name">{{ producto.nombre }}</h1>
+    <p class="detail-desc">{{ producto.descripcion }}</p>
+
+    <div class="detail-footer">
+      <div class="price-section">
+        <span class="detail-price">{{ formatearPrecio(producto.precio) }}</span>
+        <span class="stock-info" [class.out-stock]="producto.stock === 0">
+          {{ producto.stock > 0 ? producto.stock + ' disponibles' : 'Agotado' }}
+        </span>
+      </div>
+
+      <div class="quantity-section">
+        <ion-button fill="outline" (click)="decrementar()">
+          <ion-icon name="remove" slot="icon-only"></ion-icon>
+        </ion-button>
+        <span class="qty">{{ cantidad }}</span>
+        <ion-button fill="outline" (click)="incrementar()">
+          <ion-icon name="add" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <ion-button expand="block" color="primary" class="add-btn"
+      (click)="agregarAlCarrito()" [disabled]="producto.stock === 0">
+      <ion-icon name="cart-outline" slot="start"></ion-icon>
+      Agregar al carrito · {{ formatearPrecio(producto.precio * cantidad) }}
+    </ion-button>
+  </div>
+</ion-content>

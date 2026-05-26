@@ -1,0 +1,86 @@
+// Estilos de la página de login
+.login-content {
+  --background: linear-gradient(135deg, #ff6b9d 0%, #c44dff 100%);
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 40px;
+
+  .logo-circle {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    backdrop-filter: blur(10px);
+  }
+
+  .app-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+    margin: 0 0 8px;
+    line-height: 1.2;
+  }
+
+  .app-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+.form-item {
+  --background: rgba(255, 255, 255, 0.15);
+  --border-radius: 12px;
+  --color: white;
+  --placeholder-color: rgba(255,255,255,0.6);
+  --highlight-color-focused: white;
+  margin-bottom: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.error-msg {
+  color: #ffe0f0;
+  font-size: 12px;
+  padding: 4px 16px;
+  margin-bottom: 8px;
+}
+
+.login-btn {
+  --background: white;
+  --color: #c44dff;
+  --border-radius: 12px;
+  font-weight: 700;
+  margin-top: 20px;
+  height: 52px;
+}
+
+.register-link {
+  margin-top: 24px;
+  text-align: center;
+
+  p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+  }
+
+  a {
+    color: white;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+}

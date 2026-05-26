@@ -1,0 +1,87 @@
+<!-- Página del carrito de compras -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mi Carrito 🛒</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Carrito con ítems -->
+  <ng-container *ngIf="(carrito?.items?.length ?? 0) > 0; else carritoVacio">
+
+    <ion-list>
+      <ion-item *ngFor="let item of carrito.items" class="cart-item">
+        <!-- Imagen del producto -->
+        <img [src]="item.imageUrl" [alt]="item.nombre" slot="start" class="cart-item-img" />
+
+        <!-- Detalles del producto -->
+        <ion-label>
+          <h3>{{ item.nombre }}</h3>
+          <p class="item-price">{{ formatearPrecio(item.precio) }} c/u</p>
+          <!-- Controles de cantidad -->
+          <div class="quantity-controls">
+            <ion-button fill="outline" size="small" (click)="decrementar(item.productoId, item.cantidad)">
+              <ion-icon name="remove" slot="icon-only"></ion-icon>
+            </ion-button>
+            <span class="quantity">{{ item.cantidad }}</span>
+            <ion-button fill="outline" size="small" (click)="incrementar(item.productoId, item.cantidad)">
+              <ion-icon name="add" slot="icon-only"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-label>
+
+        <!-- Subtotal y eliminar -->
+        <div slot="end" class="item-end">
+          <p class="item-subtotal">{{ formatearPrecio(item.subtotal) }}</p>
+          <ion-button fill="clear" color="danger" size="small" (click)="confirmarEliminacion(item.productoId)">
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-item>
+    </ion-list>
+
+    <!-- Resumen del pedido -->
+    <div class="order-summary">
+      <ion-card>
+        <ion-card-content>
+          <h3>Resumen del pedido</h3>
+          <div class="summary-row">
+            <span>Productos ({{ carrito.cantidadItems }})</span>
+            <span>{{ formatearPrecio(carrito.total) }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Envío</span>
+            <span class="free-shipping">¡Gratis!</span>
+          </div>
+          <ion-item lines="none" class="total-row">
+            <ion-label><strong>Total</strong></ion-label>
+            <ion-label slot="end" class="total-price">{{ formatearPrecio(carrito.total) }}</ion-label>
+          </ion-item>
+
+          <ion-button expand="block" color="primary" class="checkout-btn" (click)="procesarPedido()">
+            <ion-icon name="card-outline" slot="start"></ion-icon>
+            Proceder al pago
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  </ng-container>
+
+  <!-- Carrito vacío -->
+  <ng-template #carritoVacio>
+    <div class="empty-cart">
+      <ion-icon name="cart-outline" color="medium"></ion-icon>
+      <h3>Tu carrito está vacío</h3>
+      <p>Agrega productos desde el catálogo para comenzar</p>
+      <ion-button routerLink="/home" fill="outline" color="primary">
+        Ver catálogo
+      </ion-button>
+    </div>
+  </ng-template>
+
+</ion-content>

@@ -1,0 +1,102 @@
+<!-- Página principal con catálogo de productos -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      <div class="toolbar-title">
+        <span>💄 I Want It, I Got It</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <!-- Badge del carrito -->
+      <ion-button (click)="irAlCarrito()">
+        <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+        <ion-badge *ngIf="cantidadCarrito > 0" color="danger">{{ cantidadCarrito }}</ion-badge>
+      </ion-button>
+      <!-- Menú de usuario -->
+      <ion-button id="user-menu">
+        <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <!-- Chips de categorías -->
+  <ion-toolbar color="light">
+    <ion-segment scrollable [(ngModel)]="categoriaSeleccionada">
+      <ion-segment-button
+        *ngFor="let cat of categorias"
+        [value]="cat"
+        (click)="filtrarPorCategoria(cat)">
+        <ion-label>{{ cat }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<!-- Popover del usuario -->
+<ion-popover trigger="user-menu" triggerAction="click">
+  <ng-template>
+    <ion-list lines="none">
+      <ion-item>
+        <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>{{ nombreUsuario }}</ion-label>
+      </ion-item>
+      <ion-item button routerLink="/profile">
+        <ion-icon name="settings-outline" slot="start"></ion-icon>
+        <ion-label>Mi perfil</ion-label>
+      </ion-item>
+      <ion-item button (click)="cerrarSesion()">
+        <ion-icon name="log-out-outline" slot="start" color="danger"></ion-icon>
+        <ion-label color="danger">Cerrar sesión</ion-label>
+      </ion-item>
+    </ion-list>
+  </ng-template>
+</ion-popover>
+
+<ion-content>
+
+  <!-- Saludo al usuario -->
+  <div class="welcome-banner">
+    <p>¡Hola, <strong>{{ nombreUsuario }}</strong>! 💕</p>
+    <span>Descubre los mejores productos</span>
+  </div>
+
+  <!-- Lista de productos -->
+  <ng-container *ngIf="productos$ | async as productos">
+    <ion-grid *ngIf="productos.length > 0; else sinProductos">
+      <ion-row>
+        <ion-col size="6" *ngFor="let producto of productos">
+          <ion-card class="product-card" (click)="verDetalle(producto.id!)">
+            <!-- Imagen del producto -->
+            <img [src]="producto.imageUrl" [alt]="producto.nombre" class="product-img" />
+
+            <!-- Info del producto -->
+            <ion-card-content>
+              <p class="product-category">{{ producto.categoria }}</p>
+              <h3 class="product-name">{{ producto.nombre }}</h3>
+              <p class="product-brand">{{ producto.marca }}</p>
+              <div class="product-footer">
+                <span class="product-price">{{ formatearPrecio(producto.precio) }}</span>
+                <ion-button
+                  fill="clear"
+                  size="small"
+                  color="primary"
+                  (click)="agregarAlCarrito(producto, $event)">
+                  <ion-icon name="add-circle" slot="icon-only"></ion-icon>
+                </ion-button>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- Estado vacío -->
+    <ng-template #sinProductos>
+      <div class="empty-state">
+        <ion-icon name="search-outline" color="medium"></ion-icon>
+        <p>No hay productos en esta categoría</p>
+      </div>
+    </ng-template>
+  </ng-container>
+
+</ion-content>

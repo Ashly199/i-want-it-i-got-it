@@ -1,0 +1,27 @@
+/* Variables de tema - I Want It, I Got It */
+/* Paleta de colores principal: rosas y morados */
+:root {
+  --ion-color-primary: #ff6b9d;
+  --ion-color-primary-rgb: 255, 107, 157;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #e05e8a;
+  --ion-color-primary-tint: #ff7aa7;
+
+  --ion-color-secondary: #c44dff;
+  --ion-color-secondary-rgb: 196, 77, 255;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #ac44e0;
+  --ion-color-secondary-tint: #ca5fff;
+
+  --ion-color-success: #2dd36f;
+  --ion-color-warning: #ffc409;
+  --ion-color-danger: #eb445a;
+  --ion-color-medium: #92949c;
+  --ion-color-light: #f4f5f8;
+
+  --ion-background-color: #ffffff;
+  --ion-text-color: #222222;
+  --ion-font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}

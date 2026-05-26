@@ -1,0 +1,69 @@
+<!-- Página de inicio de sesión de I Want It, I Got It -->
+<ion-content class="login-content">
+  <div class="login-container">
+
+    <!-- Logo y título -->
+    <div class="login-header">
+      <div class="logo-circle">
+        <ion-icon name="heart" color="light" size="large"></ion-icon>
+      </div>
+      <h1 class="app-title">I Want It,<br>I Got It</h1>
+      <p class="app-subtitle">Tu tienda de maquillaje favorita</p>
+    </div>
+
+    <!-- Formulario de login -->
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+      <!-- Campo correo -->
+      <ion-item class="form-item" lines="none">
+        <ion-icon name="mail-outline" slot="start" color="medium"></ion-icon>
+        <ion-input
+          formControlName="correo"
+          type="email"
+          label="Correo electrónico"
+          labelPlacement="floating"
+          placeholder="ejemplo@correo.com"
+          autocomplete="email">
+        </ion-input>
+      </ion-item>
+      <div class="error-msg" *ngIf="loginForm.get('correo')?.invalid && loginForm.get('correo')?.touched">
+        Ingresa un correo válido
+      </div>
+
+      <!-- Campo contraseña -->
+      <ion-item class="form-item" lines="none">
+        <ion-icon name="lock-closed-outline" slot="start" color="medium"></ion-icon>
+        <ion-input
+          formControlName="password"
+          [type]="mostrarPassword ? 'text' : 'password'"
+          label="Contraseña"
+          labelPlacement="floating">
+        </ion-input>
+        <ion-button slot="end" fill="clear" (click)="togglePassword()">
+          <ion-icon [name]="mostrarPassword ? 'eye-off-outline' : 'eye-outline'" color="medium"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <div class="error-msg" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+        La contraseña debe tener al menos 6 caracteres
+      </div>
+
+      <!-- Botón de ingreso -->
+      <ion-button
+        expand="block"
+        type="submit"
+        class="login-btn"
+        [disabled]="loginForm.invalid">
+        Ingresar
+      </ion-button>
+
+    </form>
+
+    <!-- Enlace a registro -->
+    <div class="register-link">
+      <p>¿No tienes cuenta?
+        <a routerLink="/auth/register">Regístrate aquí</a>
+      </p>
+    </div>
+
+  </div>
+</ion-content>
